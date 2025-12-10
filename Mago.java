@@ -1,6 +1,3 @@
-import java.util.Random;
-// package entidades;
-
 public class Mago extends Combatente {
 
     public Mago(String nome, int nivel) {
