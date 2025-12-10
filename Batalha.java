@@ -65,20 +65,29 @@ public class Batalha {
                 turnoPassou = true; 
 
             } else if (acao == 2) {
+                // FUGIR
                 boolean ehBilbo = heroi.getNome().equalsIgnoreCase("Bilbo");
+                // Tenta verificar se é Hobbit (se der erro de classe, remova o instanceof)
                 boolean ehHobbit = (heroi.getClass().getSimpleName().equals("Hobbit")); 
+                
+                // O anel não funciona na presença de Morgoth
+                boolean inimigoEhMorgoth = inimigo.getNome().contains("Morgoth");
 
-                if (ehBilbo && ehHobbit) {
-                    System.out.println("\n💍 !!! O QUE EU TENHO NO MEU BOLSO? !!! 💍");
-                    System.out.println("Bilbo coloca o Anel e desaparece!");
-                    System.out.println(inimigo.getNome() + " grita: 'LADRÃO! BOLSEIRO!'");
+                if (ehBilbo && ehHobbit && !inimigoEhMorgoth) {
+                    System.out.println("\n💍 Bilbo usa o Anel e desaparece! Fuga com sucesso!");
                     System.exit(0);
                 } else {
-                    System.out.println("\n> " + heroi.getNome() + " fugiu da batalha!");
-                    heroi.defender(9999); // Game Over
-                    return;
+                    if (inimigoEhMorgoth && ehBilbo) {
+                        System.out.println("\n👁️ O Anel não esconde você dos olhos de MORGOTH!");
+                        System.out.println("Você não pode fugir desta batalha final!");
+                        // Não deixa fugir, volta pro menu ou gasta o turno sem fugir
+                    } else {
+                        System.out.println("\n> " + heroi.getNome() + " tentou fugir, mas falhou!");
+                        heroi.defender(9999); // Game Over
+                        return;
+                    }
                 }
-
+                
             } else if (acao == 3) {
                 usarItemDoHeroi();
                 
